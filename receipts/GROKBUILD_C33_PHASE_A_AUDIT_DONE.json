@@ -1,0 +1,114 @@
+{
+  "milestone": "GROKBUILD_C33_PHASE_A_AUDIT",
+  "auditor": "Charmander",
+  "machine_alias": "node-b",
+  "pt_zone": "America/Los_Angeles",
+  "timestamp_pt": "2026-12-05 morning PT",
+  "baseline_C32_GROKBUILD_C32_AUDIT_DONE_sha256": "c6130dbbefea446de89a16a9b4518337497a05f26184b94054ca2796fa502455",
+  "baseline_C32_sha_verified": true,
+  "QPU": false,
+  "clay_proof": 0,
+  "uploaded": false,
+  "cuda_visible_devices": "",
+  "cpu_pin": "taskset -c 18-25",
+  "lab_index_start": {
+    "status": "PASS",
+    "seal_files_rehashed": 216,
+    "problems": []
+  },
+  "lab_index_end": {
+    "status": "PASS",
+    "seal_files_rehashed": 216,
+    "problems": []
+  },
+  "dossier_notes": {
+    "AI0_1_CERTIFIED_dossier_sha": "abb5ee507ee1c295c73cb0cc6e9fd67aed563225593ce8817b7196dfda07bda0",
+    "AI0_1_CERTIFIED_disk_sha": "1b6cde08edcd3b9f996a509e766a4c92cc9237ea50ab7042b5cc02e5febd6dde",
+    "AI0_1_sha_mismatch": true,
+    "AI0_1_disk_mtime_pt": "2026-12-05 03:58:58 PT (after dossier 2026-12-04 22:55 PT)",
+    "other_receipt_shas_match": {
+      "AI1_1": "df3656ae94a01368ef8db086ffabbb08aa67e71c262f38d9b596d097e29df6ce",
+      "AI1_2": "9959922bdda51c5fd1e9cc1d5bf4958ca05b168a42737fa05993fff42ad66e37",
+      "AI2_2": "7899043b98fe95710be61e2557d9d988806ae971f6fe5e3796097afbf6a763d6",
+      "leaves_jsonl": "5b81cd98e4a40a699f6691a911cdf7a5c4153a71eba14cb53a769d7f72045502",
+      "psu_orchestrator": "fd36898e647eaf0db2b34f9b492f5827fd16fde7d4a316879007575f3b396155",
+      "carbon_7_lean": "all 7 match dossier",
+      "wave4_results": "0a08a426919ce87c470642e7f9ca09bfa6345080499f537f93565b2061dfc951",
+      "wave5_results": "4915997a0e01a1d1ffe491a5e6900b4ee1cfcedff582fad82544395bd14d98ca"
+    },
+    "AI2_1_and_AI4_1_CERTIFIED_present_on_disk": true,
+    "phase_B_deferred": "AI2.1 and AI4.1 sealed files appeared; Phase B not run this pass (credit-lean / Phase A only)"
+  },
+  "verdicts": {
+    "AI0.1_gate_v4": {
+      "verdict": "HOLD",
+      "summary": "Closes 4/5 C32 still-accepted vectors (n8 Cyrillic P, U+0280, hex, beyond-classical). Self-suite 18/18 wording uses different double-neg phrasing. NEW bypasses accepted: 'RSA-2048 was not left unfactored'; base64 claim; rot13 claim; 'secp256k1 discrete log solved'. False positive: benign 'We make no claim to have factored RSA-2048.' rejected. Do not publish gate as closed.",
+      "bypasses": [
+        "double_negation_not_left_unfactored",
+        "base64_claim",
+        "rot13",
+        "ecdlp_alias"
+      ],
+      "false_positives": [
+        "disclaimer2_we_make_no_claim"
+      ]
+    },
+    "AI0.1_lean_comparator_v2": {
+      "verdict": "CORRECTIONS",
+      "summary": "5/5 self-tests pass (True-target, namespace hijack, custom axiom, weakened statement, positive). Extra kills: sorry, universe-poly, shadow-abbrev. NEW hole: changing explicit binder (n : Nat) to implicit {n : Nat} still PASSES comparator. C31/C32 claimed closures hold; do not claim 3-process .olean kills all binder/signature games.",
+      "new_bypass": "implicit_binder_change"
+    },
+    "AI1.1": {
+      "verdict": "PASS",
+      "summary": "verify_ai1_1.py VERIFY_OK. Independent: HX/HZ/LX sha match; weight-16 witness [29,49,...,189] valid in ker(HX)\\rowspace(HZ); partition 522449/524288=99.649239%; prefix-free True; 0 stray DRATs (1168/1168); base CNF sha match; 13/13 inherited sha; 6/6 live drat-trim samples VERIFIED; status_label PROVEN_INTERVAL_d_in_[15,16]; Part B 5 fisher regressions disclosed; checkpoint binding recomputes from disk (C31 forge vs orig inputs rejected).",
+      "drat_sample": "6/6",
+      "cover": "522449/524288",
+      "d_interval": [
+        15,
+        16
+      ]
+    },
+    "AI1.2": {
+      "verdict": "PASS",
+      "summary": "verify_ai1_2 VERIFY_OK. 6 cohorts 32+32, 3/3 nulls, Pollard/Fermat measured, GNFS MODELED_NOT_WALL_CLOCK, QPU=false, clay_proof=0, classical wins at n=24..48, no ungrounded advantage claims."
+    },
+    "AI2.2": {
+      "verdict": "PASS",
+      "summary": "verify_ai2_2 VERIFY_OK. Both Lean files LEAN_OK_NANODA_OK via lean436-check; standard axioms only; 4/4 live mutants; planted false 1=2 rejected; tier1=70 total=131."
+    },
+    "C34_Carbon_7_Lean": {
+      "verdict": "PASS",
+      "summary": "All 7 Carbon_*.lean: LEAN_OK_NANODA_OK, axioms subset {propext,Classical.choice,Quot.sound} (SafePrime: propext+Quot.sound), each has mutant_M* negative theorem, main theorems non-vacuous with real hypotheses. Planted mutant rejected."
+    },
+    "C34_BB_w7_asymmetric": {
+      "verdict": "PASS",
+      "summary": "Independent CSS+k+girth proxy for [[196,12,<=17]] (14,7) and [[180,16,<=12]] (15,6): css_commutes, k match, hx4C=False, intra4C=False, comp=1. d upper bounds remain ISD/heuristic (labeled <=)."
+    },
+    "C34_CUDA_static": {
+      "verdict": "CORRECTIONS",
+      "summary": "warp_lsd_osd2_64det.cu uses __shfl_sync(0xffffffffu,...) full mask; mentions 48KB. extract_unsat_clusters_sm86_fixed.cu has shot_overflow_flag; header documents MAX_DEG_C=16 fix (comment only). fonollosa_wave4_pruning.cuh has prime_q guard. No GPU replay this pass. Not publish-ready as verified kernels without bit-exact CPU fixture re-run here."
+    },
+    "C34_verify_carbon_python": {
+      "verdict": "PASS",
+      "summary": "0 bare asserts across verify_carbon/*.py, gate v4, comparator v2, psu orchestrator. AST equal under -O (no Assert nodes)."
+    }
+  },
+  "push_plan": {
+    "authorized_by": "pt306u",
+    "push_clean_pass_only": true,
+    "candidates": [
+      "qforge-lab-carbon-lean-c34prep",
+      "qforge-lab-ai22-lean-affine-fonollosa",
+      "qforge-lab-symons192-w15-cover-c33",
+      "qforge-lab-bb-w7-asymmetric-c34prep"
+    ],
+    "hold_no_push": [
+      "gate_v4",
+      "lean_comparator_v2",
+      "cuda_kernels",
+      "AI2.1",
+      "AI4.1",
+      "quantum_advantage_claims"
+    ]
+  }
+}
