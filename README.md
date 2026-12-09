@@ -28,7 +28,7 @@ lean436-check.sh lean/ANTIGRAVITY_AI2_2_FonollosaUpperBound.lean
 
 ## Scope and limits
 
-- Finite machine-checked lemmas only. Not a claim about open Millennium problems.
+- Finite machine-checked lemmas only.
 
 ## Related repos
 
